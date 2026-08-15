@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug SimpleSpice (gdb)",
+            "type": "cppdbg",
+            "request": "launch",
+            // 可执行文件：build.bat 输出到 build/ 目录，windeployqt 已把 Qt DLL 部署到同目录
+            "program": "${workspaceFolder}/build/test.exe",
+            "args": [],
+            // 关键：必须为 true！
+            // 程序是 GUI（Qt 事件循环永不结束），stopAtEntry:false 时
+            // cppdbg 会一直等"首次停止"事件来完成会话初始化 → 窗口弹出后一直转圈。
+            // 设为 true 后启动即停在 main，会话立刻就绪，再按 F5 继续运行。
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            // 把 Qt 与 MinGW 的 bin 加入 PATH，确保运行时能找到 Qt DLL 与 gdb 依赖
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "${env:PATH};C:\\Qt\\Qt5.14.2\\Tools\\mingw730_32\\bin;C:\\Qt\\Qt5.14.2\\5.14.2\\mingw73_32\\bin"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            // 用 Qt 自带的 gdb 8.1（32 位，与程序架构一致，和 cppdbg/MIEngine 兼容性最好）。
+            // 不要用 MSYS2 的 gdb 16.3：它和 cppdbg 不兼容，程序进入 Qt 事件循环后
+            // VS Code 一直转圈（不能正常显示"运行中"状态）。
+            // gdb 8.1 加载 52MB Debug 二进制实测只要 1 秒，足够快。
+            "miDebuggerPath": "C:\\Qt\\Qt5.14.2\\Tools\\mingw730_32\\bin\\gdb.exe",
+            // 注意：
+            // 1. 不用 -enable-pretty-printing（若 gdb 无 Python 会卡死）
+            // 2. 不用 preLaunchTask（build.bat 卡在任务里会导致 F5 转圈），
+            //    请先按 Ctrl+Shift+B 或运行 build.bat 构建，再按 F5 调试
+            // 3. 用集成终端（externalConsole:false）而非外部控制台
+            "setupCommands": [
+                {
+                    "description": "Disable pagination to avoid hangs",
+                    "text": "-gdb-set pagination off",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}

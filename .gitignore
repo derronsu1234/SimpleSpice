@@ -7,14 +7,12 @@
 build/
 build-cmake/
 output/
-QT/
 
 # ---- Qt Creator 用户配置 ----
 *.pro.user
 *.pro.user.*
 
-# ---- VS Code（launch.json 含本机 Qt 路径，不提交；tasks.json 保留）----
-.vscode/launch.json
+# ---- VS Code（tasks.json / launch.json 均提交）----
 
 # ---- 编译中间文件 ----
 *.o
