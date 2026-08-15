@@ -1,0 +1,41 @@
+# =====================================================
+# SimpleSpice  .gitignore
+# 上传 GitHub 前：排除构建产物 / 打包文件 / 本机配置
+# =====================================================
+
+# ---- 构建产物 / 打包文件 ----
+build/
+build-cmake/
+output/
+QT/
+
+# ---- Qt Creator 用户配置 ----
+*.pro.user
+*.pro.user.*
+
+# ---- VS Code（launch.json 含本机 Qt 路径，不提交；tasks.json 保留）----
+.vscode/launch.json
+
+# ---- 编译中间文件 ----
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.so
+*.dylib
+
+# ---- 自动生成的 moc / ui / rcc ----
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+
+# ---- 临时 / 系统文件 ----
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
