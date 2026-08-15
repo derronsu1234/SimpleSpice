@@ -1,14 +1,4 @@
 ## ![](assets/spice-1.svg) SimpleSpice
-### 简介
-**本项目为 2024秋 MST4307 设计自动化引论 课程大作业**
-
-本项目旨在开发一个集成电路仿真器，初探 EDA（电子设计自动化）领域的技术知识和路线。项目采用了 C++ 语言结合 Qt GUI 框架、Flex & Bison 工具，以及 Qt Charts 库，构建了一个名为 SimpleSpice 的集成电路仿真器。该仿真器不仅支持对电路进行非线性直流（DC）、交流（AC）和瞬态（TRAN）分析，还提供了友好的用户界面，包括图形化显示仿真结果曲线、电路网表解析、以及错误处理机制。
-
-![](assets/spice.png)
-
-SimpleSpice 的总体架构如下图所示，用户首先通过 GUI 打开文件，然后点击解析按钮，Flex & Bison 解析器将网表文件解析为 C++ 类承载的电路与器件模型，然后仿真求解器根据网表文件中的命令进行求解。仿真的文字结果（如 print 命令）交给 MyConsole 显示在 GUI 界面上，图像结果（如 plot 命令）由绘图功能模块生成 Qt Charts 图像，以窗口形式显示。
-
-![](assets/simplespice.drawio.png)
 
 ### 功能
 #### 显示、操作与交互
